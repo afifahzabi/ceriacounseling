@@ -228,12 +228,61 @@ $("#q").oninput=()=>{lim=4;drawArt()};$("#more").onclick=()=>{lim+=4;drawArt()};
 /* ---------- Pendaftaran -> WhatsApp konselor ---------- */
 $("#rl").innerHTML=SERVICES.map(s=>`<option>${s.t}</option>`).join("");
 $("#rc").insertAdjacentHTML("beforeend",COUNSELORS.map((c,i)=>`<option value="${i}">${c.n}</option>`).join(""));
-const wa=()=>{const n=$("#rn").value.trim(),k=$("#rk").value.trim(),p=$("#rp").value.trim(),c=COUNSELORS[$("#rc").value],to=c?c.wa:WA_ADMIN,who=c?c.n.split(",")[0]:"Nova (Admin)";
- const msg=`Halo ${who}, saya ${n||"..."} (${k||"-"}). Saya ingin mendaftar ${$("#rl").value} secara ${$("#rm").value.toLowerCase()}.\nCerita singkat: ${p||"-"}`;
- return{ok:n&&k,url:`https://wa.me/${to}?text=${encodeURIComponent(msg)}`,who,to}};
-function upd(){const w=wa();$("#rsend").href=w.url;$("#rnote").textContent=`Pesan akan dikirim ke ${w.who} (+${w.to}).`}
-["rn","rk","rl","rc","rm","rp"].forEach(id=>["input","change"].forEach(ev=>$("#"+id).addEventListener(ev,upd)));
-$("#rsend").addEventListener("click",e=>{if(!wa().ok){e.preventDefault();$("#rnote").textContent="Isi nama dan kontak dulu, ya."}});
+
+/* Atur jadwal: tanggal minimal = hari ini (tidak bisa pilih tanggal yang sudah lewat) */
+const pad=n=>String(n).padStart(2,"0");
+const today=new Date();
+$("#rd").min=`${today.getFullYear()}-${pad(today.getMonth()+1)}-${pad(today.getDate())}`;
+
+/* Format tanggal ke bahasa Indonesia, mis. "Senin, 8 Desember 2026" */
+const fmtTgl=v=>{
+  if(!v) return "";
+  const [y,m,d]=v.split("-").map(Number);
+  return new Date(y,m-1,d).toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+};
+
+/* Cek apakah jadwal yang dipilih sudah lewat (kalau tanggal = hari ini) */
+const jadwalLewat=()=>{
+  const d=$("#rd").value,t=$("#rt").value;
+  if(!d) return false;
+  const [y,m,dd]=d.split("-").map(Number);
+  const [h,mi]=(t||"23:59").split(":").map(Number);
+  return new Date(y,m-1,dd,h,mi)<new Date();
+};
+
+const wa=()=>{
+  const n=$("#rn").value.trim(),k=$("#rk").value.trim(),p=$("#rp").value.trim(),
+        c=COUNSELORS[$("#rc").value],to=c?c.wa:WA_ADMIN,who=c?c.n.split(",")[0]:"Nova (Admin)",
+        tgl=fmtTgl($("#rd").value),jam=$("#rt").value;
+
+  const jadwal=tgl
+    ? `\nJadwal yang saya inginkan: ${tgl}${jam?`, pukul ${jam} WIB`:""}.`
+    : `\nJadwal: belum ditentukan, mohon info jadwal yang tersedia.`;
+
+  const msg=`Halo ${who}, saya ${n||"..."} (${k||"-"}). Saya ingin mendaftar ${$("#rl").value} secara ${$("#rm").value.toLowerCase()}.${jadwal}\nCerita singkat: ${p||"-"}`;
+
+  return{ok:n&&k,url:`https://wa.me/${to}?text=${encodeURIComponent(msg)}`,who,to}
+};
+
+function upd(){
+  const w=wa();
+  $("#rsend").href=w.url;
+  $("#rnote").textContent=`Pesan akan dikirim ke ${w.who} (+${w.to}).`;
+}
+
+["rn","rk","rl","rc","rm","rp","rd","rt"].forEach(id=>["input","change"].forEach(ev=>$("#"+id).addEventListener(ev,upd)));
+
+$("#rsend").addEventListener("click",e=>{
+  if(!wa().ok){
+    e.preventDefault();
+    $("#rnote").textContent="Isi nama dan kontak dulu, ya.";
+    return;
+  }
+  if(jadwalLewat()){
+    e.preventDefault();
+    $("#rnote").textContent="Jadwal yang dipilih sudah lewat, pilih waktu lain ya.";
+  }
+});
 upd();
 
 /* ---------- Kontak, evaluasi, privasi ---------- */
