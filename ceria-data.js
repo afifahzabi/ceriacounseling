@@ -123,7 +123,7 @@ const COUNSELORS=[{"n": "Afif Ahzabi, S.Pd., Kons.", "k": ["Bimbingan Klasikal",
 
 /* ---- Artikel ---- (url = tautan ke website lain) */
 const ARTICLES=[
- {c:"Sosial",img:"img/cara-meningkatkan-kepercayaan-diri.jpeg",t:"Cara Meningkatkan Kepercayaan Diri",d:"Percaya diri bukan hal bawaan. Ia bisa dilatih lewat kebiasaan kecil setiap hari.",url:"https://www.alodokter.com/cara-meningkatkan-rasa-percaya-diri-untuk-mendukung-kesehatan-mental",i:"👤"},
+ {c:"Sosial",img:"img/menghadapi-tekanan-teman-sebaya.jpeg",t:"Cara Meningkatkan Kepercayaan Diri",d:"Percaya diri bukan hal bawaan. Ia bisa dilatih lewat kebiasaan kecil setiap hari.",url:"https://www.alodokter.com/cara-meningkatkan-rasa-percaya-diri-untuk-mendukung-kesehatan-mental",i:"👤"},
  {c:"Belajar",img:"img/strategi-mengatasi-prokrastinasi-akademik.jpeg",t:"Strategi Mengatasi Prokrastinasi Akademik",d:"Menunda tugas bukan soal malas semata. Kenali penyebabnya, lalu atasi langkah demi langkah.",url:"https://www.halodoc.com/artikel/prokrastinasi-akademik-pahami-penyakit-suka-menunda",i:"📖"},
  {c:"Karier",img:"img/mengenali-minat-dan-bakat-untuk-masa-depan.jpeg",t:"Mengenali Minat dan Bakat untuk Masa Depan",d:"Minat dan bakat adalah kompas awal untuk memilih jalur pendidikan dan pekerjaan.",url:"https://www.quipper.com/id/blog/quipper-campus/campus-entrance/n-pahami-contoh-minat-dan-bakat",i:"🧭"},
  {c:"Keluarga",img:"img/pentingnya-komunikasi-dalam-keluarga.jpeg",t:"Pentingnya Komunikasi dalam Keluarga",d:"Rumah terasa lebih hangat ketika setiap anggota keluarga merasa didengar.",url:"https://binus.ac.id/bekasi/2025/08/pentingnya-komunikasi-dalam-hubungan-orang-tua-dan-anak/",i:"💙"},
