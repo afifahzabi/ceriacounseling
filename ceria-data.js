@@ -6,6 +6,7 @@ const WA_ADMIN="6281310608632"; // Nova (admin)
 const SERVICES=[
 {
 "t": "Konseling Individu",
+"img": "img/layanan-individu.png.jpeg",
 "d": "Pendampingan satu lawan satu untuk memahami diri dan menyelesaikan masalah pribadi, emosional, sosial, maupun akademik.",
 "i": "👤",
 "key": "Individual",
@@ -25,6 +26,7 @@ const SERVICES=[
 },
 {
 "t": "Bimbingan Kelompok",
+"img": "img/layanan-kelompok.png.jpeg",
 "d": "Belajar bersama dalam kelompok kecil untuk melatih komunikasi, kepercayaan diri, dan pemahaman diri.",
 "i": "👥",
 "key": "Kelompok",
@@ -43,6 +45,7 @@ const SERVICES=[
 },
 {
 "t": "Bimbingan Klasikal",
+"img": "img/layanan-klasikal.png.jpeg",
 "d": "Materi pengembangan pribadi, sosial, belajar, dan karier yang disampaikan kepada satu kelas atau kelompok besar.",
 "i": "🖥️",
 "key": "Klasikal",
@@ -61,6 +64,7 @@ const SERVICES=[
 },
 {
 "t": "Konseling Karier",
+"img": "img/layanan-karier.png.jpeg",
 "d": "Kenali minat, bakat, dan kemampuan untuk merencanakan pendidikan lanjutan serta pilihan karier.",
 "i": "🧭",
 "key": "Karir",
@@ -79,6 +83,7 @@ const SERVICES=[
 },
 {
 "t": "Konseling Keluarga",
+"img": "img/layanan-keluarga.png.jpeg",
 "d": "Membantu konseli dan anggota keluarga memahami masalah, memperbaiki komunikasi, dan membangun hubungan harmonis.",
 "i": "💙",
 "key": "Keluarga",
